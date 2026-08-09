@@ -33,12 +33,12 @@ public class Member {
     @Enumerated(EnumType.STRING)
     private Role role = Role.MEMBER;
     @NotNull
-    private boolean isAccountActive = true;
+    private Boolean isAccountActive = true;
 
     public Member() {
     }
 
-    public Member(String name, String lastName, String email, String password, String phone, boolean accountActive) {
+    public Member(String name, String lastName, String email, String password, String phone, Boolean accountActive) {
         this.name = name;
         this.lastName = lastName;
         this.email = email;
@@ -107,11 +107,11 @@ public class Member {
         this.role = role;
     }
 
-    public boolean isAccountActive() {
+    public Boolean isAccountActive() {
         return isAccountActive;
     }
 
-    public void setAccountActive(boolean accountActive) {
+    public void setAccountActive(Boolean accountActive) {
         isAccountActive = accountActive;
     }
 }

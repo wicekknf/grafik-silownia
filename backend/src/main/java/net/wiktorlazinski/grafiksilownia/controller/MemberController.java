@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/members")
+@RequestMapping("/api/members")
 public class MemberController {
     private final MemberService memberService;
 
@@ -20,7 +20,7 @@ public class MemberController {
 
     //endpoint wywołujący funkcję tworzenia użytkownika
     @PostMapping
-    public Member createMember (@Valid @RequestBody Member newMember) {
+    public Member createMember(@Valid @RequestBody Member newMember) {
         return memberService.registerNewMember(newMember);
     }
 

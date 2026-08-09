@@ -42,6 +42,9 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleException(Exception ex) {
+        // Ta linijka wyrzuci czerwony zrzut stosu do konsoli IntelliJ
+        ex.printStackTrace();
+
         Map<String, String> error = new HashMap<>();
         error.put("error", "Wystąpił nieoczekiwany błąd serwera");
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);

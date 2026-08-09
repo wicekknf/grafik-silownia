@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/memberships")
+@RequestMapping("/api/memberships")
 public class MembershipController {
     private final MembershipService membershipService;
 //    @Autowired

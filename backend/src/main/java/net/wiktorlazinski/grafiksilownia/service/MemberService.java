@@ -75,4 +75,6 @@ public class MemberService {
         return  existingMember;
     }
 
+    // TRZEBA DODAC METODY DO USTAWIANIA ROLI ORAZ KONTA
+
 }

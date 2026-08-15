@@ -1,0 +1,80 @@
+/* Główny kontener paska nawigacji */
+.navbar {
+	display: flex;
+	align-items: center;
+	background-color: #1f2232; /* Ten sam kolor co karta formularza logowania */
+	padding: 16px 40px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+	font-family: "Montserrat", "Inter", sans-serif;
+}
+
+/* Nagłówek / Logo (Grafik siłowni) */
+.navbar h1 {
+	margin: 0 auto 0 0; /* Kluczowe: 'auto' z prawej strony spycha resztę elementów do prawej krawędzi */
+	font-size: 24px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+
+	/* Zastosowanie ognistego gradientu na samym tekście, żeby pasowało do przycisku logowania */
+	background: linear-gradient(45deg, #ff416c, #ff4b2b);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+/* Tekst z informacją o zalogowanym użytkowniku */
+.navbar p {
+	margin: 0 20px 0 0; /* Odstęp z prawej strony, żeby nie stykał się z przyciskiem */
+	font-size: 14px;
+	color: #6c7293; /* Subtelny, szary kolor z Twojego motywu (jak placeholder) */
+	font-weight: 500;
+}
+
+/* Przycisk wylogowania - wersja 'Outlined' (bez wypełnienia), żeby odróżnić go od głównej akcji Logowania */
+.navbar button {
+	padding: 10px 24px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #ff4b2b;
+	background: transparent;
+	border: 2px solid #ff4b2b;
+	border-radius: 8px;
+	cursor: pointer;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	transition: all 0.3s ease;
+}
+
+/* Efekty na przycisku po najechaniu myszką - wypełnia się gradientem */
+.navbar button:hover {
+	color: #ffffff;
+	background: linear-gradient(45deg, #ff416c, #ff4b2b);
+	border-color: transparent;
+	box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+	transform: translateY(-2px);
+}
+
+/* Reakcja na kliknięcie przycisku */
+.navbar button:active {
+	transform: translateY(1px);
+	box-shadow: 0 4px 10px rgba(255, 75, 43, 0.2);
+}
+
+/* Responsywność dla małych ekranów (telefonów) */
+@media (max-width: 600px) {
+	.navbar {
+		flex-direction: column;
+		padding: 15px 20px;
+		gap: 15px;
+	}
+
+	.navbar h1 {
+		margin: 0; /* Resetujemy margines na telefonach */
+	}
+
+	.navbar p {
+		margin: 0;
+	}
+}

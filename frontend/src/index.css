@@ -1,0 +1,13 @@
+/* Wymuszamy na wszystkich elementach brak domyślnych odstępów */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Zmienia sposób liczenia szerokości/wysokości elementów, wliczając w to padding i border */
+}
+
+/* Ustawiamy globalne tło dla całej aplikacji (dopasuj kolor pod swój motyw) */
+body {
+    background-color: #1a1c29; /* Przykładowy ciemny kolor tła */
+    color: #ffffff; /* Domyślny kolor czcionki */
+    /* overflow-x: hidden; - opcjonalnie, ucina scroll w poziomie, gdyby jakiś element wystawał */
+}

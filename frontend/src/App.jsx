@@ -1,33 +1,62 @@
+// 1. IMPORTY
+// Importujemy globalne style dla całej aplikacji.
 import "./App.css";
-import axios from "axios";
-import { useEffect } from "react";
 
+// Importujemy z biblioteki react-router-dom dwa kluczowe komponenty służące do nawigacji.
+import { Routes, Route } from "react-router-dom";
+
+// Importujemy nasze własne widoki (strony), które stworzyliśmy w folderze 'pages'.
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+
+// Importujemy nasz komponent chroniący ścieżki (ProtectedRoute), który sprawdza, czy użytkownik jest zalogowany.
+import ProtectRoute from "./components/ProtectedRoute.jsx";
+
+// Importujemy nasz komponent nawigacyjny (Navbar), który będzie wyświetlany na wszystkich stronach.
+import Navbar from "./components/Navbar.jsx";
+
+// 2. GŁÓWNY KOMPONENT APLIKACJI
+// To jest dokładnie ten komponent <App />, który w pliku głównym (main.jsx)
+// wrzuciliśmy pomiędzy tagi <AuthProvider> ... </AuthProvider>.
+// Cały ten plik staje się parametrem {children} w Twoim globalnym stanie!
 function App() {
-	useEffect(() => {
-		axios
-			.get("http://localhost:8081/api/members", {
-				auth: {
-					username: "lazinski.w@wp.pl",
-					password: "admin123",
-				},
-			})
-			.then((response) => {
-				console.log(response.data);
-			})
-			.catch((error) => {
-				console.error("Błąd podczas pobierania danych:", error);
-			});
-	}, []);
+    // 3. DRZEWO ROUTINGU (Deklaratywna nawigacja)
+    return (
+        <>
+            {/* Umieszczamy nasz komponent nawigacyjny (Navbar) na samej górze, aby był widoczny na wszystkich stronach. */}
+            <Navbar />
+            
+            {/* Routes to inteligentny kontener. Jego zadaniem jest ciągłe obserwowanie
+                paska adresu w Twojej przeglądarce. Kiedy adres się zmienia, Routes 
+                skanuje wszystkie zdefiniowane wewnątrz Route i szuka pierwszego
+                dopasowania. */}
+            <Routes>
+                {/* DEFINICJA ŚCIEŻKI (Route) */}
+                {/* Atrybut 'path' określa ścieżkę w URL (np. http://localhost:5173/). */}
+                {/* Atrybut 'element' mówi Reactowi: "Jeśli ścieżka się zgadza, wyrenderuj na ekranie ten komponent". */}
+                <Route
+                    path='/'
+                    element={
+                        <ProtectRoute>
+                            <HomePage />
+                        </ProtectRoute>
+                    }
+                />
 
-	return (
-		<>
-			<h1>Panel aplikacji</h1>
-		</>
-	);
+                {/* Kiedy użytkownik wpisze http://localhost:5173/login (lub zostanie tu przekierowany 
+                przez funkcję useNavigate), React zniszczy na ekranie HomePage i narysuje LoginPage. 
+                Dzieje się to całkowicie bez odświeżania okna przeglądarki! */}
+                <Route
+                    path='/login'
+                    element={<LoginPage />}
+                />
+            </Routes>
+        </>
+    );
 }
 
+// Eksportujemy nasz główny komponent, aby plik wejściowy (main.jsx) mógł go zaimportować.
 export default App;
-
 
 // {
 //   "name": "Wiktor",

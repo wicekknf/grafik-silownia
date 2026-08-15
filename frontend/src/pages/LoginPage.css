@@ -1,0 +1,94 @@
+/* Główne tło - ciemny, głęboki gradient z nutą granatu/czerni */
+.login-container {
+	display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Obliczamy wysokość ekranu MINUS wysokość paska nawigacji */
+    min-height: calc(100vh - 70px); 
+    
+    background: linear-gradient(135deg, #12141d 0%, #1a1c29 100%);
+    font-family: "Montserrat", "Inter", sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Karta formularza - ciemna, lekko wyniesiona */
+.login-form {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 400px;
+	background: #1f2232;
+	padding: 45px 35px;
+	border-radius: 16px;
+	box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.05);
+	gap: 24px;
+}
+
+/* Opcjonalny nagłówek (dodaj <h2>Zaloguj się</h2> w komponencie) */
+.login-form h2 {
+	margin: 0 0 10px 0;
+	font-size: 28px;
+	color: #ffffff;
+	text-align: center;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+/* Pola tekstowe - dostosowane do ciemnego motywu */
+.login-input {
+	width: 100%;
+	padding: 16px;
+	font-size: 15px;
+	color: #ffffff;
+	background-color: #12141d;
+	border: 1px solid #2a2d40;
+	border-radius: 10px;
+	box-sizing: border-box;
+	transition: all 0.3s ease;
+}
+
+/* Placeholder w ciemnym motywie */
+.login-input::placeholder {
+	color: #6c7293;
+}
+
+/* Stan focus - podświetlenie na energetyczny kolor */
+.login-input:focus {
+	outline: none;
+	border-color: #ff4b2b;
+	background-color: #161824;
+	box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.2);
+}
+
+/* Przycisk logowania - Serce tego designu (Ognisty sportowy gradient) */
+.login-button {
+	width: 100%;
+	padding: 16px;
+	margin-top: 10px;
+	font-size: 16px;
+	font-weight: 700;
+	color: #ffffff;
+	background: linear-gradient(45deg, #ff416d6b, #ff4b2b);
+	border: none;
+	border-radius: 10px;
+	cursor: pointer;
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+	transition: all 0.3s ease;
+	box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+}
+
+/* Efekty na przycisku */
+.login-button:hover {
+	background: linear-gradient(45deg, #ff4b2b, #ff416c);
+	box-shadow: 0 10px 25px rgba(255, 75, 43, 0.5);
+	transform: translateY(-2px);
+}
+
+.login-button:active {
+	transform: translateY(1px);
+	box-shadow: 0 4px 10px rgba(255, 75, 43, 0.3);
+}

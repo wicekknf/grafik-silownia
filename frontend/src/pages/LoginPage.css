@@ -92,3 +92,70 @@
 	transform: translateY(1px);
 	box-shadow: 0 4px 10px rgba(255, 75, 43, 0.3);
 }
+
+/* Przycisk dodatkowy (Rejestracja) - Styl 'Ghost / Outlined' */
+.btn-secondary {
+    width: 100%;
+    padding: 14px 16px; /* Nieco mniejszy padding niż główny przycisk, by zasygnalizować niższą hierarchię */
+    font-size: 14px;
+    font-weight: 600;
+    color: #6c7293; /* Wyciszony kolor tekstu, spójny z placeholderami */
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Bardzo subtelna ramka */
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+/* Efekt najechania (Hover) - Ożywienie przycisku */
+.btn-secondary:hover {
+    color: #ffffff; /* Rozjaśniamy tekst */
+    border-color: #ff4b2b; /* Pojawia się sportowy, ognisty akcent na ramce */
+    background: rgba(255, 75, 43, 0.05); /* Ultra-delikatna poświata w tle */
+    box-shadow: 0 0 12px rgba(255, 75, 43, 0.15); /* Subtelny blask */
+}
+
+/* Efekt kliknięcia (Active) */
+.btn-secondary:active {
+    transform: translateY(1px); /* Delikatne osunięcie w dół naśladujące kliknięcie */
+    background: rgba(255, 75, 43, 0.1); /* Minimalnie mocniejsze tło przy wciśnięciu */
+}
+
+/* --- STYLE DLA KOMUNIKATÓW BŁĘDÓW (ALARMY) --- */
+.alarm {
+	color: #ff416c; /* Używamy różowo-czerwonego odcienia z Twojego głównego gradientu */
+	font-size: 13px;
+	font-weight: 600;
+	margin-top: -10px; /* Ujemny margines niweluje 'gap: 16px' formularza, przyklejając błąd do inputa */
+	margin-bottom: 2px;
+	margin-left: 5px; /* Delikatne wcięcie, by zrównać tekst z zawartością pola input */
+	align-self: flex-start; /* Zapewnia wyrównanie do lewej strony */
+	letter-spacing: 0.5px;
+
+	/* Wywołanie animacji po pojawieniu się błędu */
+	animation: fadeInShake 0.4s ease forwards;
+}
+
+/* Animacja błędu - płynne pojawienie się połączone z delikatnym trzęsieniem (shake) */
+@keyframes fadeInShake {
+	0% {
+		opacity: 0;
+		transform: translateX(-5px);
+	}
+	25% {
+		opacity: 1;
+		transform: translateX(5px);
+	}
+	50% {
+		transform: translateX(-3px);
+	}
+	75% {
+		transform: translateX(3px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}

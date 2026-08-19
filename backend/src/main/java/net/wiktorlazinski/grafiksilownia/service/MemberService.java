@@ -35,6 +35,11 @@ public class MemberService {
         return memberRepository.save(newMember);
     }
 
+    // Funkcja zwracająca zalogowanego użytkownika
+    public Member getLoggedInMember(UserDetails userDetails){
+        return memberRepository.findByEmail(userDetails.getUsername()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono użytkownika"));
+    }
+
     // Funkcja zwracająca wszystkich użytkowników
     public List<Member> getAllMembers(UserDetails userDetails) {
         if(userDetails.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
@@ -75,6 +80,31 @@ public class MemberService {
         return  existingMember;
     }
 
-    // TRZEBA DODAC METODY DO USTAWIANIA ROLI ORAZ KONTA
+    // FUNKCJA DO USTAWIANIA ROLI
+    @Transactional
+    public Member setRole(Long id, Member updateMember,  UserDetails userDetails) {
+        Member existingMember = memberRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono użytkownika"));
+        if(userDetails.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
+            if(updateMember.getRole()!=null){
+                existingMember.setRole(updateMember.getRole());
+            }
+        } else {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Brak uprawnień do zmian");
+        }
+        return existingMember;
+    }
 
+    //FUNKCJA DO USTAWIANIA KONTA
+    @Transactional
+    public Member setAccount(Long id, Member updateMember, UserDetails userDetails) {
+        Member existMember = memberRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono użytkownika"));
+        if(userDetails.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))){
+            if (updateMember.getAccountBalance()!=null){
+                existMember.setAccountBalance(updateMember.getAccountBalance());
+            }
+        } else {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Brak uprawnień do zmian");
+        }
+        return existMember;
+    }
 }

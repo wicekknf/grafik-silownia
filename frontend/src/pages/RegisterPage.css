@@ -1,0 +1,158 @@
+/* Główny kontener - sportowe tło i uwzględnienie Navbara */
+.register-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: calc(100vh - 74px);
+	background: linear-gradient(135deg, #12141d 0%, #1a1c29 100%);
+	font-family: "Montserrat", "Inter", sans-serif;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+/* Karta formularza */
+.register-form {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 450px;
+	background: #1f2232;
+	padding: 40px 35px;
+	border-radius: 16px;
+	box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.05);
+	gap: 16px; /* Zmniejszyłem gap do 16px, by zmieścić więcej elementów (dodatkowy przycisk) */
+}
+
+/* Nagłówek */
+.register-form h2 {
+	margin: 0 0 10px 0;
+	font-size: 28px;
+	color: #ffffff;
+	text-align: center;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+/* Pola tekstowe - konsekwentny styl Dark Mode */
+.register-input {
+	width: 100%;
+	padding: 16px;
+	font-size: 15px;
+	color: #ffffff;
+	background-color: #12141d;
+	border: 1px solid #2a2d40;
+	border-radius: 10px;
+	box-sizing: border-box;
+	transition: all 0.3s ease;
+}
+
+/* Kolor tekstów tymczasowych (placeholder) */
+.register-input::placeholder {
+	color: #6c7293;
+}
+
+/* Stan focus po kliknięciu w pole */
+.register-input:focus {
+	outline: none;
+	border-color: #ff4b2b;
+	background-color: #161824;
+	box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.2);
+}
+
+/* Główny przycisk rejestracji (Primary Action) */
+.createMember-button {
+	width: 100%;
+	padding: 16px;
+	margin-top: 10px; /* Minimalny odstęp od ostatniego inputa */
+	font-size: 16px;
+	font-weight: 700;
+	color: #ffffff;
+	background: linear-gradient(45deg, #ff416c, #ff4b2b);
+	border: none;
+	border-radius: 10px;
+	cursor: pointer;
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+	transition: all 0.3s ease;
+	box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+}
+
+/* Efekty na głównym przycisku */
+.createMember-button:hover {
+	background: linear-gradient(45deg, #ff4b2b, #ff416c);
+	box-shadow: 0 10px 25px rgba(255, 75, 43, 0.5);
+	transform: translateY(-2px);
+}
+
+.createMember-button:active {
+	transform: translateY(1px);
+	box-shadow: 0 4px 10px rgba(255, 75, 43, 0.3);
+}
+
+/* --- NOWY PRZYCISK: Powrót do logowania (Secondary Action) --- */
+.createMemberReturn-button {
+	width: 100%;
+	padding: 14px 16px; /* Nieco mniejszy padding żeby wydawał się lżejszy */
+	font-size: 14px;
+	font-weight: 600;
+	color: #6c7293; /* Wyciszony szary kolor */
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 10px;
+	cursor: pointer;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	transition: all 0.3s ease;
+}
+
+/* Efekty po najechaniu na przycisk powrotu */
+.createMemberReturn-button:hover {
+	color: #ffffff;
+	border-color: #ff4b2b;
+	background: rgba(255, 75, 43, 0.05);
+	box-shadow: 0 0 12px rgba(255, 75, 43, 0.15);
+}
+
+.createMemberReturn-button:active {
+	transform: translateY(1px);
+	background: rgba(255, 75, 43, 0.1);
+}
+
+/* --- STYLE DLA KOMUNIKATÓW BŁĘDÓW (ALARMY) --- */
+.alarm {
+	color: #ff416c; /* Używamy różowo-czerwonego odcienia z Twojego głównego gradientu */
+	font-size: 13px;
+	font-weight: 600;
+	margin-top: -10px; /* Ujemny margines niweluje 'gap: 16px' formularza, przyklejając błąd do inputa */
+	margin-bottom: 2px;
+	margin-left: 5px; /* Delikatne wcięcie, by zrównać tekst z zawartością pola input */
+	align-self: flex-start; /* Zapewnia wyrównanie do lewej strony */
+	letter-spacing: 0.5px;
+
+	/* Wywołanie animacji po pojawieniu się błędu */
+	animation: fadeInShake 0.4s ease forwards;
+}
+
+/* Animacja błędu - płynne pojawienie się połączone z delikatnym trzęsieniem (shake) */
+@keyframes fadeInShake {
+	0% {
+		opacity: 0;
+		transform: translateX(-5px);
+	}
+	25% {
+		opacity: 1;
+		transform: translateX(5px);
+	}
+	50% {
+		transform: translateX(-3px);
+	}
+	75% {
+		transform: translateX(3px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}

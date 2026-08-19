@@ -30,14 +30,34 @@ public class MemberController {
         return memberService.getAllMembers(userDetails);
     }
 
+    //zwracanie zalogowanego użytkownika
+    @GetMapping("user")
+    public Member getLoggedInMember(@AuthenticationPrincipal UserDetails userDetails) {
+        return memberService.getLoggedInMember(userDetails);
+    }
+
+    // deaktywacja konta
     @DeleteMapping("/{id}")
     public void deactiveMember(@PathVariable Long id,@AuthenticationPrincipal UserDetails userDetails) {
         memberService.deactiveMember(id, userDetails);
     }
 
+    // aktualizacja danych użytkownika
     @PatchMapping("/{id}")
     public Member updateMember(@PathVariable Long id, @RequestBody Member newMember, @AuthenticationPrincipal UserDetails userDetails) {
         return memberService.updateMember(id, newMember, userDetails);
+    }
+
+    // przypisywanie roli przez admina
+    @PatchMapping("/role/{id}")
+    public Member setRole(@PathVariable Long id, @RequestBody Member newRoleMember ,@AuthenticationPrincipal UserDetails userDetails) {
+        return memberService.setRole(id, newRoleMember, userDetails);
+    }
+
+    // ustawianie balansu konta użytkownika przez admina
+    @PatchMapping("/account/{id}")
+    public Member setAccount(@PathVariable Long id, @RequestBody Member newMember, @AuthenticationPrincipal UserDetails userDetails) {
+        return memberService.setAccount(id, newMember, userDetails);
     }
 
 

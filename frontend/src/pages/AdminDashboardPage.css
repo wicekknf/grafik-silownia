@@ -1,0 +1,211 @@
+/* Wspólne tło */
+.admin-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 74px);
+    background: linear-gradient(135deg, #12141d 0%, #1a1c29 100%);
+    font-family: "Montserrat", "Inter", sans-serif;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.admin-container.align-top {
+    align-items: flex-start; /* Dla stron z dużą ilością danych przypinamy zawartość do góry */
+}
+
+.admin-content {
+    width: 100%;
+    max-width: 1000px; /* Szeroki kontener dla widoków z danymi */
+}
+
+/* Dashboard główny - Karta */
+.admin-card {
+    background: #1f2232;
+    padding: 45px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.admin-card h1, .admin-page-title {
+    color: #ffffff;
+    font-size: 28px;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.admin-subtitle {
+    color: #6c7293;
+    margin-bottom: 30px;
+}
+
+/* Siatka kafelków na dashboardzie */
+.admin-nav-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-tile {
+    background: #12141d;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 1px solid #2a2d40;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.admin-tile:hover {
+    background: #161824;
+    border-color: #ff4b2b;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 75, 43, 0.15);
+}
+
+/* --- STYLE DLA ZARZĄDZANIA SALAMI --- */
+
+.admin-back-link {
+    display: inline-block;
+    color: #6c7293;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+
+.admin-back-link:hover {
+    color: #ff4b2b;
+}
+
+.admin-panels {
+    display: flex;
+    gap: 30px;
+    margin-top: 25px;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Równanie do kolumn na komórkach */
+}
+
+.admin-form-card, .admin-list-card {
+    background: #1f2232;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    flex: 1; /* Obie karty dzielą miejsce 50/50 */
+    min-width: 300px;
+}
+
+.admin-form-card h2, .admin-list-card h2 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #2a2d40;
+    padding-bottom: 10px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    color: #6c7293;
+    font-size: 13px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.admin-input {
+    padding: 14px;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #12141d;
+    border: 1px solid #2a2d40;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.admin-input:focus {
+    outline: none;
+    border-color: #ff4b2b;
+    box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.2);
+}
+
+.admin-submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.admin-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+}
+
+/* Lista Sal */
+.admin-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #12141d;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid #2a2d40;
+    transition: border-color 0.2s;
+}
+
+.admin-list-item:hover {
+    border-color: #ff4b2b;
+}
+
+.room-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.room-capacity {
+    background: rgba(255, 75, 43, 0.1);
+    color: #ff4b2b;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.empty-state {
+    color: #6c7293;
+    font-style: italic;
+}

@@ -1,0 +1,232 @@
+/* Wspólne tło panelu */
+.admin-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 74px);
+    background: linear-gradient(135deg, #12141d 0%, #1a1c29 100%);
+    font-family: "Montserrat", "Inter", sans-serif;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.admin-container.align-top {
+    align-items: flex-start;
+}
+
+.admin-content {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* Link powrotu */
+.admin-back-link {
+    display: inline-block;
+    color: #6c7293;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+
+.admin-back-link:hover {
+    color: #ff4b2b;
+}
+
+/* Tytuł strony */
+.admin-page-title {
+    color: #ffffff;
+    font-size: 28px;
+    margin: 0 0 25px 0;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+/* Układ dwóch kolumn (Formularz + Lista) */
+.admin-panels {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap; 
+}
+
+/* Karty paneli */
+.admin-form-card, .admin-list-card {
+    background: #1f2232;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    flex: 1;
+    min-width: 300px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.admin-form-card h2, .admin-list-card h2 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #2a2d40;
+    padding-bottom: 10px;
+}
+
+/* Pola formularza */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    color: #6c7293;
+    font-size: 13px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.admin-input {
+    padding: 14px;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #12141d;
+    border: 1px solid #2a2d40;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.admin-input:focus {
+    outline: none;
+    border-color: #ff4b2b;
+    box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.2);
+}
+
+/* Główny przycisk formularza */
+.admin-submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.admin-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+}
+
+/* Lista Sal */
+.admin-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #12141d;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid #2a2d40;
+    transition: border-color 0.2s;
+}
+
+.admin-list-item:hover {
+    border-color: #3f435e;
+}
+
+/* Nowy kontener z informacjami o sali */
+.room-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap; /* W razie długich nazw na mniejszych ekranach */
+}
+
+.room-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.room-capacity {
+    background: rgba(255, 75, 43, 0.1);
+    color: #ff4b2b;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.empty-state {
+    color: #6c7293;
+    font-style: italic;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* --- NOWY ELEMENT: Przycisk Usuwania --- */
+.admin-delete-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ff416c;
+    background: rgba(255, 65, 108, 0.1); /* Subtelne, półprzezroczyste czerwone tło */
+    border: 1px solid rgba(255, 65, 108, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.admin-delete-btn:hover {
+    background: #ff416c; /* Pełne wypełnienie przy najechaniu */
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+    border-color: #ff416c;
+}
+
+.admin-delete-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(255, 65, 108, 0.3);
+}
+
+/* Responsywność dla urządzeń mobilnych */
+@media (max-width: 768px) {
+    .admin-list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .admin-delete-btn {
+        width: 100%; /* Na małych ekranach przycisk usuwania rozciągnie się na pełną szerokość elementu listy */
+    }
+}
+
+/* --- USUWANIE DOMYŚLNYCH STRZAŁEK Z PÓL NUMERYCZNYCH --- */
+
+/* Dla przeglądarek bazujących na WebKit (Chrome, Safari, Edge, Opera) */
+.admin-input::-webkit-outer-spin-button,
+.admin-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Dla przeglądarki Firefox */
+.admin-input[type="number"] {
+    -moz-appearance: textfield;
+}

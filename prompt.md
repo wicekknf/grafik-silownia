@@ -21,15 +21,17 @@ Zastosowaliśmy architekturę Monorepo z globalnym repozytorium Git w katalogu g
 1. `backend` (rozwijany w IntelliJ IDEA)
 2. `frontend` (rozwijany w Visual Studio Code)
 
-Warstwa backendowa posiada zbudowaną domenę i API REST. Skonfigurowaliśmy uwierzytelnianie HTTP Basic, zabezpieczenia SecurityFilterChain (wymóg `ROLE_ADMIN` dla tras `/api/rooms/**`, trasa `/api/members` w metodzie POST otwarta publicznie) oraz domknęliśmy luki IDOR. Mamy wdrożoną rygorystyczną walidację encji (m.in. `@NotNull`, `@NotBlank`, unikalność adresów e-mail).
-Wdrożyliśmy bezpieczne modyfikacje zasobów zgodnie z SRP używając `@PatchMapping` z rygorystycznym sprawdzaniem ról (Fail-Fast z kodem `403 Forbidden`). Rozwiązaliśmy problem over-fetchingu tworząc dedykowany endpoint `/api/members/user` wykorzystujący `@AuthenticationPrincipal` do identyfikacji aktualnej sesji. Skonfigurowaliśmy globalnie mechanizm CORS.
+Warstwa backendowa posiada zbudowaną domenę i API REST. Skonfigurowaliśmy uwierzytelnianie HTTP Basic, zabezpieczenia SecurityFilterChain (wymóg `ROLE_ADMIN` dla tras `/api/rooms/**`, trasa `/api/members` w metodzie POST otwarta publicznie) oraz domknęliśmy luki IDOR. Mamy wdrożoną rygorystyczną walidację encji (m.in. `@NotNull`, `@NotBlank`, unikalność adresów e-mail). Zrozumieliśmy i rozwiązaliśmy problem z desynchronizacją sekwencji bazy PostgreSQL przy generowaniu kluczy głównych (strategia `IDENTITY`). Wdrożyliśmy bezpieczne modyfikacje zasobów zgodnie z SRP używając `@PatchMapping` z rygorystycznym sprawdzaniem ról (Fail-Fast z kodem `403 Forbidden`). Rozwiązaliśmy problem over-fetchingu tworząc dedykowany endpoint `/api/members/user` wykorzystujący `@AuthenticationPrincipal` do identyfikacji aktualnej sesji. Skonfigurowaliśmy globalnie mechanizm CORS.
 
-Warstwa frontendowa (Vite) posiada czystą architekturę, Globalny Reset CSS i strukturę rutingu opartą na `react-router-dom`. Wdrożyliśmy Global State Management przy użyciu wbudowanego Context API (`AuthContext.jsx`).
-Mamy pełen cykl życia uwierzytelniania:
-- `LoginPage`: Obsługuje autoryzację HTTP Basic przez Axios, zawiera strażnika `ProtectedRoute` i bezpieczną obsługę błędów `401`.
+Warstwa frontendowa (Vite) posiada czystą architekturę, Globalny Reset CSS i strukturę rutingu opartą na `react-router-dom`. Wdrożyliśmy Global State Management przy użyciu wbudowanego Context API (`AuthContext.jsx`). Architektura warstwy wizualnej opiera się na odseparowanych plikach CSS dla poszczególnych komponentów, eliminując style inline.
+Rozbudowany cykl życia uwierzytelniania i nawigacji:
+- `LoginPage`: Obsługuje autoryzację HTTP Basic przez Axios, zawiera bezpieczną obsługę błędów `401`.
 - `RegisterPage`: Kompleksowy widok oparty o Controlled Components (walidacja zbiorcza, RegEx, parsowanie błędów `400 Bad Request`).
-- `HomePage`: Integruje się z backendem, wykorzystując Hook `useEffect` do jednorazowego pobierania profilu z `/api/members/user`. Wdrożyliśmy wzorzec "Early Return" dla stanu ładowania oraz renderowanie warunkowe (RBAC) w oparciu o rolę użytkownika (ukrywanie elementów przed zwykłymi użytkownikami).
+- `HomePage`: Integruje się z backendem (Hook `useEffect`), implementuje wzorzec "Early Return" dla stanu ładowania, renderowanie warunkowe (RBAC) ukrywające elementy przed zwykłymi użytkownikami oraz logikę wylogowywania (własny plik `HomePage.css`).
 - `Navbar`: Zapewnia globalny dostęp do wylogowania i informacji o aktywnej sesji użytkownika.
+- Strażnicy rutingu: Wdrożono `ProtectedRoute` (dla zalogowanych) oraz hierarchicznego strażnika `AdminRoute` dla zabezpieczenia tras administracyjnych.
+- `AdminDashboardPage`: "Centrum dowodzenia" wdrożone z użyciem semantycznej i deklaratywnej nawigacji (`<Link>`) do modułów zarządzania. Własny system stylów zunifikowany w `Admin.css`.
+- `AdminRoomsPage`: Kompleksowy widok (`/admin/rooms`) wykonujący operacje asynchroniczne HTTP (GET, POST, DELETE). Wdrożono kontrolowane formularze dla dodawania sal oraz reaktywne aktualizacje stanu oparte na operatorze spread i metodzie `.filter()` po udanym usunięciu zasobu, wspierane przez blokady bezpieczeństwa UX (`window.confirm`).
 
 **Status Testów i Dług Techniczny:**
 1. Implementacja testów jednostkowych zostaje przesunięta do backlogu.
@@ -37,4 +39,4 @@ Mamy pełen cykl życia uwierzytelniania:
    Głównym priorytetem na ten moment jest budowa logiki domenowej (core business logic) aplikacji.
 
 **Zadanie dla Ciebie na teraz:**
-Zakończyliśmy architekturę autoryzacji i fundamenty profilu. Przechodzimy do implementacji logiki domenowej projektu. Czekaj na moją decyzję dotyczącą tego, za który moduł bierzemy się najpierw (np. Zarządzanie Salami przez Administratora lub przeglądanie Grafiku i Zajęć dla Użytkowników). Bądź gotowy do prowadzenia mnie przez projektowanie encji, endpointów i odpowiadających im komponentów interfejsu klienta. Utrzymuj rolę mentora i prowadź proces ściśle według metody sokratycznej.
+Zbudowaliśmy stabilny fundament systemu autoryzacji oraz zintegrowaliśmy moduł zarządzania salami (odczyt, zapis, usuwanie z zachowaniem semantyki rutera i stylów CSS). Czekaj na moją decyzję dotyczącą kolejnego kroku w iteracji domenowej (np. czy dodajemy możliwość edycji istniejących sal (PATCH), czy przechodzimy do zupełnie nowego modułu: zarządzania zajęciami lub użytkownikami). Bądź gotowy do prowadzenia mnie przez projektowanie encji, endpointów i odpowiadających im komponentów interfejsu klienta. Utrzymuj rolę mentora i prowadź proces ściśle według metody sokratycznej.

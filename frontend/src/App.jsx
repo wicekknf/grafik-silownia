@@ -19,8 +19,7 @@ import Navbar from "./components/Navbar.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import AdminRoomsPage from "./pages/AdminRoomsPage.jsx";
-
-     
+import AdminDashboardPage from "./pages/AdminDashboardPage.jsx";
 
 // 2. GŁÓWNY KOMPONENT APLIKACJI
 // To jest dokładnie ten komponent <App />, który w pliku głównym (main.jsx)
@@ -67,6 +66,14 @@ function App() {
 					element={
 						<AdminRoute>
 							<AdminRoomsPage />
+						</AdminRoute>
+					}
+				/>
+				<Route
+					path='/admin'
+					element={
+						<AdminRoute>
+							<AdminDashboardPage />
 						</AdminRoute>
 					}
 				/>

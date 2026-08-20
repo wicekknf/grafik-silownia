@@ -1,0 +1,120 @@
+/* --- TŁO I GŁÓWNY KONTENER --- */
+.home-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 74px); /* Uwzględnia wysokość Navbara */
+    background: linear-gradient(135deg, #12141d 0%, #1a1c29 100%);
+    font-family: "Montserrat", "Inter", sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --- EKRAN ŁADOWANIA --- */
+.loading-text {
+    color: #6c7293;
+    animation: pulseText 1.5s infinite;
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* --- KARTA GŁÓWNA --- */
+.home-card {
+    background: #1f2232;
+    padding: 50px 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.home-card h1 {
+    color: #ffffff;
+    font-size: 32px;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+/* Ognisty gradient dla imienia użytkownika */
+.home-card h1 span {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.home-card p {
+    color: #6c7293;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* --- KONTENER NA PRZYCISKI --- */
+.home-actions {
+    display: flex;
+    flex-direction: column; /* Przyciski jeden pod drugim */
+    align-items: center;
+    gap: 15px; /* Równy odstęp między przyciskami */
+}
+
+/* --- SYSTEM PRZYCISKÓW (UNIKALNE STYLE) --- */
+
+/* Wspólne cechy wszystkich przycisków (.btn) */
+.btn {
+    width: 100%;
+    max-width: 250px; /* Ograniczamy szerokość, żeby nie rozciągały się na całą kartę */
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+/* Przycisk Główny (Primary Action - Panel Administratora) */
+.btn-primary {
+    color: #ffffff;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    border: none;
+    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 75, 43, 0.5);
+    background: linear-gradient(45deg, #ff4b2b, #ff416c);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 10px rgba(255, 75, 43, 0.3);
+}
+
+/* Przycisk Dodatkowy (Secondary Action - Wyloguj) - Styl Ghost Button */
+.btn-secondary {
+    color: #6c7293;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+    color: #ffffff;
+    border-color: #ff4b2b;
+    background: rgba(255, 75, 43, 0.05);
+    box-shadow: 0 0 12px rgba(255, 75, 43, 0.15);
+}
+
+.btn-secondary:active {
+    transform: translateY(1px);
+    background: rgba(255, 75, 43, 0.1);
+}

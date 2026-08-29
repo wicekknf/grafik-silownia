@@ -31,7 +31,7 @@ public class MemberController {
     }
 
     //zwracanie zalogowanego użytkownika
-    @GetMapping("user")
+    @GetMapping("/user")
     public Member getLoggedInMember(@AuthenticationPrincipal UserDetails userDetails) {
         return memberService.getLoggedInMember(userDetails);
     }
@@ -60,6 +60,16 @@ public class MemberController {
         return memberService.setAccount(id, newMember, userDetails);
     }
 
+    // aktywacja konta przez administratora
+    @PatchMapping("/activate/{id}")
+    public void activateMember(@PathVariable Long id, @AuthenticationPrincipal UserDetails userDetails) {
+        memberService.activateMember(id, userDetails);
+    }
 
+//    @GetMapping("/me")
+//    public Member getCurrentUser(@AuthenticationPrincipal UserDetails userDetails) {
+//        // Zakładam, że w serwisie masz metodę szukającą po emailu, skoro email to Twój login
+//        return memberService.findByEmail(userDetails.getUsername());
+//    }
 
 }

@@ -1,0 +1,282 @@
+/* =========================================
+   GŁÓWNY KONTENER
+   ========================================= */
+.classes-page {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* flex-start aby zawartość trzymała się góry przy długich tabelach */
+    min-height: calc(100vh - 74px);
+    background: linear-gradient(135deg, #12141d 0%, #1a1c29 100%);
+    font-family: "Montserrat", "Inter", sans-serif;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.classes-page__content {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* =========================================
+   NAGŁÓWEK
+   ========================================= */
+.classes-page__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.classes-page__title {
+    color: #ffffff;
+    font-size: 28px;
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.classes-page__subtitle {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 0 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2a2d40;
+}
+
+/* =========================================
+   SEKCJA FORMULARZA (KARTA)
+   ========================================= */
+.classes-page__form-section {
+    background: #1f2232;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+    
+    /* Animacja wysuwania formularza */
+    animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform-origin: top;
+}
+
+@keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-15px) scaleY(0.95); }
+    100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+.form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 20px;
+}
+
+.form__group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form__label {
+    color: #6c7293;
+    font-size: 13px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Pola tekstowe, numeryczne i selecty */
+.form__input, .form__select {
+    padding: 14px;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #12141d;
+    border: 1px solid #2a2d40;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.form__input:focus, .form__select:focus {
+    outline: none;
+    border-color: #ff4b2b;
+    box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.2);
+}
+
+/* Poprawa widoczności ikony zegara/kalendarza w input[type="datetime-local"] */
+.form__input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.form__input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Usunięcie domyślnych strzałek z pół numerycznych */
+.form__input::-webkit-outer-spin-button,
+.form__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.form__input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* =========================================
+   PRZYCISKI (MODYFIKATORY BEM)
+   ========================================= */
+.btn {
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+/* Główny przycisk formularza i przycisk w nagłówku */
+.btn--primary, .btn--submit {
+    color: #ffffff;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+}
+
+.btn--primary:hover, .btn--submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 75, 43, 0.5);
+}
+
+.btn--primary:active, .btn--submit:active {
+    transform: translateY(1px);
+}
+
+.btn--submit {
+    width: 100%;
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+/* Przycisk destrukcyjny (Odwołaj) - Mniejszy padding dla tabeli */
+.btn--danger {
+    padding: 8px 16px;
+    font-size: 12px;
+    color: #ff416c;
+    background: rgba(255, 65, 108, 0.1);
+    border: 1px solid rgba(255, 65, 108, 0.3);
+    border-radius: 8px;
+}
+
+.btn--danger:hover {
+    background: #ff416c;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+    border-color: #ff416c;
+}
+
+/* =========================================
+   SEKCJA LISTY (TABELA)
+   ========================================= */
+.classes-page__list-section {
+    background: #1f2232;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.classes-page__empty-state {
+    color: #6c7293;
+    font-style: italic;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 800px;
+}
+
+.table__header {
+    padding: 15px;
+    color: #6c7293;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #2a2d40;
+    font-weight: 700;
+}
+
+.table__cell {
+    padding: 16px 15px;
+    color: #ffffff;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(42, 45, 64, 0.5);
+    vertical-align: middle;
+}
+
+.table__row {
+    transition: background-color 0.2s;
+}
+
+.table__row:hover .table__cell {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.table__body .table__row:last-child .table__cell {
+    border-bottom: none;
+}
+
+/* =========================================
+   BADGES (STATUSY)
+   ========================================= */
+.badge {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 12px;
+    border-radius: 6px;
+    padding: 6px 12px;
+    text-align: center;
+}
+
+.badge--active {
+    color: #2ed573;
+    background: rgba(46, 213, 115, 0.1);
+}
+
+.badge--inactive {
+    color: #ff416c;
+    background: rgba(255, 65, 108, 0.1);
+}
+
+/* =========================================
+   RESPONSYWNOŚĆ
+   ========================================= */
+@media (max-width: 768px) {
+    .classes-page__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn--primary {
+        width: 100%; /* Przycisk zaplanuj rozciąga się na pełną szerokość telefonu */
+    }
+
+    .form__grid {
+        grid-template-columns: 1fr; /* Formularz zrzuca się w jedną kolumnę */
+    }
+}

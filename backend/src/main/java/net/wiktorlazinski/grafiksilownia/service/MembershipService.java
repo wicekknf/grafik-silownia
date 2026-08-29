@@ -88,9 +88,12 @@ public class MembershipService {
     }
 
 
+
     // Funkcja zwracająca pełen obiekt użytkownika
     private Member getMemberById(Long id){
         return memberRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono użytkownika"));
     }
+
+
 
 }

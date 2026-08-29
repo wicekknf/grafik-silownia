@@ -1,6 +1,7 @@
 package net.wiktorlazinski.grafiksilownia.service;
 
 import jakarta.transaction.Transactional;
+import net.wiktorlazinski.grafiksilownia.Role;
 import net.wiktorlazinski.grafiksilownia.models.Member;
 import net.wiktorlazinski.grafiksilownia.repository.MemberRepository;
 import org.springframework.http.HttpStatus;
@@ -49,6 +50,8 @@ public class MemberService {
         }
     }
 
+
+
     // Funkcja deaktywująca użytkownika
     @Transactional
     public void deactiveMember(Long id, UserDetails userDetails) {
@@ -57,6 +60,17 @@ public class MemberService {
             deactiveMember.setAccountActive(false);
         } else {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Brak uprawnień do deaktywacji konta");
+        }
+    }
+
+    //Funkcja aktywująca konto
+    @Transactional
+    public void activateMember(Long id, UserDetails userDetails) {
+        Member activeMember = memberRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono użytkownika"));
+        if(userDetails.getUsername().equals(activeMember.getEmail()) || userDetails.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
+            activeMember.setAccountActive(true);
+        } else {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Brak uprawnień do aktywacji konta");
         }
     }
 

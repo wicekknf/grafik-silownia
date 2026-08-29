@@ -13,6 +13,7 @@ const AdminRoute = ({ children }) => {
 
     // 3. KASKADA 2: Sesja jest, ale profil (rola) jeszcze "leci" przez sieć
     // Zatrzymujemy renderowanie docelowej strony i wyświetlamy stan ładowania
+    console.log("Rola w pamięci Reacta:", userProfile.role);
     if (!userProfile) {
         return <h2>Weryfikacja dostępu...</h2>;
     }

@@ -17,12 +17,12 @@ public class FitnessRoom {
     private String roomName;
 
     @Min(value = 1, message = "Maksymalna pojemność sali musi wynosić conajmniej 1")
-    private int capacity;
+    private Integer capacity;
 
     public FitnessRoom() {
     }
 
-    public FitnessRoom(String roomName, int capacity) {
+    public FitnessRoom(String roomName, Integer capacity) {
         this.roomName = roomName;
         this.capacity = capacity;
     }
@@ -39,11 +39,11 @@ public class FitnessRoom {
         this.roomName = roomName;
     }
 
-    public int getCapacity() {
+    public Integer getCapacity() {
         return capacity;
     }
 
-    public void setCapacity(int capacity) {
+    public void setCapacity(Integer capacity) {
         this.capacity = capacity;
     }
 }

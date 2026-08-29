@@ -20,6 +20,10 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import AdminRoomsPage from "./pages/AdminRoomsPage.jsx";
 import AdminDashboardPage from "./pages/AdminDashboardPage.jsx";
+import AdminUsersPage from "./pages/AdminUsersPage.jsx";
+import AdminUserDetailsPage from "./pages/AdminUserDetailsPage.jsx";
+import AdminClassesPage from "./pages/AdminClassesPage.jsx";
+
 
 // 2. GŁÓWNY KOMPONENT APLIKACJI
 // To jest dokładnie ten komponent <App />, który w pliku głównym (main.jsx)
@@ -74,6 +78,30 @@ function App() {
 					element={
 						<AdminRoute>
 							<AdminDashboardPage />
+						</AdminRoute>
+					}
+				/>
+				<Route
+					path='/admin/users'
+					element={
+						<AdminRoute>
+							<AdminUsersPage />
+						</AdminRoute>
+					}
+				/>
+				<Route
+					path='/admin/users/:id'
+					element={
+						<AdminRoute>
+							<AdminUserDetailsPage />
+						</AdminRoute>
+					}
+				/>
+				<Route
+					path='/admin/classes'
+					element={
+						<AdminRoute>
+							<AdminClassesPage /> 
 						</AdminRoute>
 					}
 				/>

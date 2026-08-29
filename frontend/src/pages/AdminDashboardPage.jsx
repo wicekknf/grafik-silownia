@@ -18,7 +18,7 @@ const AdminDashboardPage = () => {
                 <nav className="admin-nav-grid">
                     <Link to="/admin/rooms" className="admin-tile">🏢 Zarządzaj salami</Link>
                     <Link to="/admin/users" className="admin-tile">👥 Zarządzaj użytkownikami</Link>
-                    <Link to="/admin/class" className="admin-tile">📅 Zarządzaj zajęciami</Link>
+                    <Link to="/admin/classes" className="admin-tile">📅 Zarządzaj zajęciami</Link>
                 </nav>
             </div>
         </div>

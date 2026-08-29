@@ -14,29 +14,30 @@ Mój stos technologiczny to: Java, Spring (Spring Boot, Spring Data JPA, Spring 
 
 **Opis Projektu: GrafikSilownia**
 Cel biznesowy: Klasyczna siłownia ze strefą wolnych ciężarów oraz zorganizowanymi zajęciami grupowymi. System służy do zarządzania klientami, grafikami zajęć, karnetami oraz rezerwacjami. Architektura uwzględnia specyfikę konteneryzacji (backend operujący w strefie czasowej UTC).
-**Logika ról (RBAC):** Tworzenie i zarządzanie salami treningowymi jest zarezerwowane wyłącznie dla użytkowników z rolą `ADMIN`. Zwykli użytkownicy (`USER`) mają dostęp jedynie do informacji o tym, jakie zajęcia odbywają się w jakiej sali, oraz mogą się na nie zapisywać (jeśli pozwala na to limit miejsc).
+**Logika ról (RBAC):** Role w systemie (Enum) to `ADMIN`, `TRAINER`, `MEMBER`. Panel zarządzania salami, użytkownikami i karnetami jest zarezerwowany wyłącznie dla roli `ADMIN`. Zwykli użytkownicy (`MEMBER`, `TRAINER`) mają dostęp jedynie do informacji o zajęciach oraz logiki biznesowej odpowiadającej ich rolom.
 
 **Obecny stan projektu:**
 Zastosowaliśmy architekturę Monorepo z globalnym repozytorium Git w katalogu głównym. Projekt dzieli się na dwa odseparowane moduły robocze:
 1. `backend` (rozwijany w IntelliJ IDEA)
 2. `frontend` (rozwijany w Visual Studio Code)
 
-Warstwa backendowa posiada zbudowaną domenę i API REST. Skonfigurowaliśmy uwierzytelnianie HTTP Basic, zabezpieczenia SecurityFilterChain (wymóg `ROLE_ADMIN` dla tras `/api/rooms/**`, trasa `/api/members` w metodzie POST otwarta publicznie) oraz domknęliśmy luki IDOR. Mamy wdrożoną rygorystyczną walidację encji (m.in. `@NotNull`, `@NotBlank`, unikalność adresów e-mail). Zrozumieliśmy i rozwiązaliśmy problem z desynchronizacją sekwencji bazy PostgreSQL przy generowaniu kluczy głównych (strategia `IDENTITY`). Wdrożyliśmy bezpieczne modyfikacje zasobów zgodnie z SRP używając `@PatchMapping` z rygorystycznym sprawdzaniem ról (Fail-Fast z kodem `403 Forbidden`). Rozwiązaliśmy problem over-fetchingu tworząc dedykowany endpoint `/api/members/user` wykorzystujący `@AuthenticationPrincipal` do identyfikacji aktualnej sesji. Skonfigurowaliśmy globalnie mechanizm CORS.
+Warstwa backendowa posiada zbudowaną domenę i API REST. Skonfigurowaliśmy uwierzytelnianie HTTP Basic oraz rygorystyczne zabezpieczenia SecurityFilterChain (wymóg `ROLE_ADMIN` dla operacji administracyjnych, trasa POST dla `/api/members` otwarta publicznie). Mamy wdrożoną walidację encji (`@NotNull`, `@NotBlank`, unikalność). Rozwiązaliśmy problem z desynchronizacją sekwencji PostgreSQL przy kluczach głównych (strategia `IDENTITY`). Wdrożyliśmy bezpieczne operacje `PATCH` zgodnie z SRP (zmiana roli, deaktywacja/aktywacja) oraz wyeliminowaliśmy over-fetching i błędy `403 Forbidden` podczas logowania, dedykując endpoint `/api/members/user` weryfikujący tożsamość żądającego przez `@AuthenticationPrincipal`. Skonfigurowaliśmy globalnie CORS. Domena obsługuje powiązania `@ManyToOne` (Użytkownik -> Karnety).
 
-Warstwa frontendowa (Vite) posiada czystą architekturę, Globalny Reset CSS i strukturę rutingu opartą na `react-router-dom`. Wdrożyliśmy Global State Management przy użyciu wbudowanego Context API (`AuthContext.jsx`). Architektura warstwy wizualnej opiera się na odseparowanych plikach CSS dla poszczególnych komponentów, eliminując style inline.
-Rozbudowany cykl życia uwierzytelniania i nawigacji:
-- `LoginPage`: Obsługuje autoryzację HTTP Basic przez Axios, zawiera bezpieczną obsługę błędów `401`.
-- `RegisterPage`: Kompleksowy widok oparty o Controlled Components (walidacja zbiorcza, RegEx, parsowanie błędów `400 Bad Request`).
-- `HomePage`: Integruje się z backendem (Hook `useEffect`), implementuje wzorzec "Early Return" dla stanu ładowania, renderowanie warunkowe (RBAC) ukrywające elementy przed zwykłymi użytkownikami oraz logikę wylogowywania (własny plik `HomePage.css`).
-- `Navbar`: Zapewnia globalny dostęp do wylogowania i informacji o aktywnej sesji użytkownika.
-- Strażnicy rutingu: Wdrożono `ProtectedRoute` (dla zalogowanych) oraz hierarchicznego strażnika `AdminRoute` dla zabezpieczenia tras administracyjnych.
-- `AdminDashboardPage`: "Centrum dowodzenia" wdrożone z użyciem semantycznej i deklaratywnej nawigacji (`<Link>`) do modułów zarządzania. Własny system stylów zunifikowany w `Admin.css`.
-- `AdminRoomsPage`: Kompleksowy widok (`/admin/rooms`) wykonujący operacje asynchroniczne HTTP (GET, POST, DELETE). Wdrożono kontrolowane formularze dla dodawania sal oraz reaktywne aktualizacje stanu oparte na operatorze spread i metodzie `.filter()` po udanym usunięciu zasobu, wspierane przez blokady bezpieczeństwa UX (`window.confirm`).
+Warstwa frontendowa (Vite) posiada czystą architekturę, Globalny Reset CSS i ruting oparty na `react-router-dom`. Wdrożyliśmy Global State Management przez Context API (`AuthContext.jsx`). Architektura warstwy wizualnej opiera się na odseparowanych plikach CSS. Pojawiające się zjawisko "CSS Leaking" rozwiązujemy przy pomocy wzorca **Scope Wrapper** (przestrzenie nazw), chroniąc layouty bez masowej refaktoryzacji do CSS Modules.
+Rozbudowany cykl życia uwierzytelniania, nawigacji i modułów:
+- `LoginPage`: Obsługuje logowanie HTTP Basic przez Axios z prawidłowym żądaniem pre-flight (sanity check) uderzającym w endpoint autoryzowanego profilu, by zapobiec błędom 403 dla zwykłych ról.
+- `RegisterPage`: Widok oparty o Controlled Components (walidacja zbiorcza, łapanie wyjątków 400 z backendu).
+- `HomePage`: Integruje się z backendem, implementuje "Early Return", ukrywa elementy interfejsu (np. przycisk Panelu) przez renderowanie warunkowe zależące od RBAC.
+- Hierarchiczni strażnicy rutingu: `ProtectedRoute` oraz `AdminRoute` blokujące dostęp do ścieżek `/admin/**`.
+- `AdminDashboardPage`: "Centrum dowodzenia" wdrożone z użyciem deklaratywnej nawigacji do modułów zarządzania.
+- `AdminRoomsPage`: Kompleksowy widok zarządzania salami (CRUD, kontrolowane formularze, reaktywny stan).
+- `AdminUsersPage`: Widok zarządzania kontami. Obejmuje rozwijany formularz dodawania (z walidacją frontu dla powtórzonego hasła), zmianę ról w locie przez `<select>` oraz deaktywację/aktywację z bezpiecznym mechanizmem UX (`window.confirm`).
+- `AdminUserDetailsPage`: Dynamiczny ruting z parametrem (`/admin/users/:id`), widok wyświetlający wizytówkę klienta oraz pozwalający zarządzać kolekcją jego karnetów (`Membership`), izolowany wizualnie przez Scope Wrapper.
 
 **Status Testów i Dług Techniczny:**
 1. Implementacja testów jednostkowych zostaje przesunięta do backlogu.
-2. Zaprojektowanie i wdrożenie wieloetapowego procesu odzyskiwania/resetu hasła (One-Time Tokens) we współpracy z zewnętrznym serwerem pocztowym (SMTP) znajduje się w backlogu.
-   Głównym priorytetem na ten moment jest budowa logiki domenowej (core business logic) aplikacji.
+2. Zaprojektowanie wieloetapowego procesu odzyskiwania hasła (One-Time Tokens) + SMTP znajduje się w backlogu.
+   Głównym priorytetem jest budowa logiki domenowej (core business logic).
 
 **Zadanie dla Ciebie na teraz:**
-Zbudowaliśmy stabilny fundament systemu autoryzacji oraz zintegrowaliśmy moduł zarządzania salami (odczyt, zapis, usuwanie z zachowaniem semantyki rutera i stylów CSS). Czekaj na moją decyzję dotyczącą kolejnego kroku w iteracji domenowej (np. czy dodajemy możliwość edycji istniejących sal (PATCH), czy przechodzimy do zupełnie nowego modułu: zarządzania zajęciami lub użytkownikami). Bądź gotowy do prowadzenia mnie przez projektowanie encji, endpointów i odpowiadających im komponentów interfejsu klienta. Utrzymuj rolę mentora i prowadź proces ściśle według metody sokratycznej.
+Zbudowaliśmy fundament autoryzacji oraz zintegrowaliśmy moduły zarządzania salami, użytkownikami i ich karnetami. Czekaj na moją decyzję dotyczącą kolejnego kroku w iteracji domenowej. Bądź gotowy do prowadzenia mnie przez projektowanie nowych encji (np. zajęcia, rezerwacje, grafiki trenerów), odpowiadających im endpointów i widoków w Reakcie. Utrzymuj rolę mentora i prowadź proces ściśle według metody sokratycznej.

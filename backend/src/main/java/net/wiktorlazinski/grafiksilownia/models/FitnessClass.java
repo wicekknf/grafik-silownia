@@ -15,22 +15,22 @@ public class FitnessClass {
     @NotBlank(message = "Nazwa zajęć jest wymagana")
     private String nameClass;
     @Min(value = 20, message ="Czas zajęć musi być większy nić 20 minut" )
-    private int durationInMinutes;
+    private Integer durationInMinutes;
 
     //maksymalna ilość uczestników
-    private int maxParticipants;
+    private Integer maxParticipants;
 
     @NotNull(message = "Czas rozpoczęcia zajęć nie może być pusty")
     private ZonedDateTime startTime;
     @ManyToOne
     private Member trainer;
     @ManyToOne FitnessRoom fitnessRoom;
-    @NotNull boolean isActiveClass;
+    Boolean isActiveClass;
 
     public FitnessClass() {
     }
 
-    public FitnessClass(String nameClass, int durationInMinutes, int maxParticipants, ZonedDateTime startTime, Member trainer, FitnessRoom fitnessRoom, boolean isActiveClass) {
+    public FitnessClass(String nameClass, Integer durationInMinutes, Integer maxParticipants, ZonedDateTime startTime, Member trainer, FitnessRoom fitnessRoom, Boolean isActiveClass) {
         this.nameClass = nameClass;
         this.durationInMinutes = durationInMinutes;
         this.maxParticipants = maxParticipants;
@@ -52,19 +52,19 @@ public class FitnessClass {
         this.nameClass = nameClass;
     }
 
-    public int getDurationInMinutes() {
+    public Integer getDurationInMinutes() {
         return durationInMinutes;
     }
 
-    public void setDurationInMinutes(int durationInMinutes) {
+    public void setDurationInMinutes(Integer durationInMinutes) {
         this.durationInMinutes = durationInMinutes;
     }
 
-    public int getMaxParticipants() {
+    public Integer getMaxParticipants() {
         return maxParticipants;
     }
 
-    public void setMaxParticipants(int maxParticipants) {
+    public void setMaxParticipants(Integer maxParticipants) {
         this.maxParticipants = maxParticipants;
     }
 
@@ -93,11 +93,11 @@ public class FitnessClass {
         this.fitnessRoom = fitnessRoom;
     }
 
-    public boolean isActiveClass() {
+    public Boolean isActiveClass() {
         return isActiveClass;
     }
 
-    public void setActiveClass(boolean activeClass) {
+    public void setActiveClass(Boolean activeClass) {
         isActiveClass = activeClass;
     }
 }

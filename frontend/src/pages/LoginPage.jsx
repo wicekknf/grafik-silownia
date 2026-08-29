@@ -48,7 +48,7 @@ const LoginPage = () => {
 		}
 
 		axios
-			.get("http://localhost:8081/api/members", {
+			.get("http://localhost:8081/api/members/user", {
 				// Axios automatycznie przekształca to na nagłówek 'Authorization: Basic [Base64]'
 				auth: {
 					username: email,

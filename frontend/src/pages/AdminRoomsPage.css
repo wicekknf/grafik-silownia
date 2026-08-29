@@ -141,18 +141,19 @@
     border-radius: 10px;
     border: 1px solid #2a2d40;
     transition: border-color 0.2s;
+    min-height: 64px; /* Zapewnia stałą wysokość by elementy nie skakały przy edycji */
 }
 
 .admin-list-item:hover {
     border-color: #3f435e;
 }
 
-/* Nowy kontener z informacjami o sali */
+/* Kontener z informacjami o sali */
 .room-info {
     display: flex;
     align-items: center;
     gap: 15px;
-    flex-wrap: wrap; /* W razie długich nazw na mniejszych ekranach */
+    flex-wrap: wrap;
 }
 
 .room-name {
@@ -177,13 +178,44 @@
     padding: 20px 0;
 }
 
-/* --- NOWY ELEMENT: Przycisk Usuwania --- */
+/* --- WIDOK EDYCJI W LINII --- */
+.room-edit-mode {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.edit-input-name {
+    flex: 2;
+    min-width: 150px;
+    padding: 10px 14px; /* Mniejsze paddingi niż w głównym formularzu */
+}
+
+.edit-input-capacity {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 14px;
+}
+
+/* Kontener akcji (wyrównuje przyciski do prawej) */
+.admin-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+}
+
+/* --- STYLE PRZYCISKÓW AKCJI (Lista) --- */
+
+/* 1. Przycisk Usuwania (Czerwony) */
 .admin-delete-btn {
     padding: 8px 16px;
     font-size: 12px;
     font-weight: 700;
     color: #ff416c;
-    background: rgba(255, 65, 108, 0.1); /* Subtelne, półprzezroczyste czerwone tło */
+    background: rgba(255, 65, 108, 0.1);
     border: 1px solid rgba(255, 65, 108, 0.3);
     border-radius: 8px;
     cursor: pointer;
@@ -193,7 +225,7 @@
 }
 
 .admin-delete-btn:hover {
-    background: #ff416c; /* Pełne wypełnienie przy najechaniu */
+    background: #ff416c;
     color: #ffffff;
     box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
     border-color: #ff416c;
@@ -204,29 +236,114 @@
     box-shadow: 0 2px 8px rgba(255, 65, 108, 0.3);
 }
 
+/* 2. Przycisk Edycji (Niebieski) */
+.admin-edit-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4facfe;
+    background: rgba(79, 172, 254, 0.1);
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.admin-edit-btn:hover {
+    background: #4facfe;
+    color: #ffffff;
+    border-color: #4facfe;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+}
+
+.admin-edit-btn:active {
+    transform: translateY(1px);
+}
+
+/* 3. Przycisk Zapisz (Zielony) */
+.admin-save-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2ed573;
+    background: rgba(46, 213, 115, 0.1);
+    border: 1px solid rgba(46, 213, 115, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.admin-save-btn:hover {
+    background: #2ed573;
+    color: #ffffff;
+    border-color: #2ed573;
+    box-shadow: 0 4px 15px rgba(46, 213, 115, 0.4);
+}
+
+.admin-save-btn:active {
+    transform: translateY(1px);
+}
+
+/* 4. Przycisk Anuluj (Szary Ghost) */
+.admin-cancel-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #6c7293;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.admin-cancel-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #6c7293;
+}
+
+.admin-cancel-btn:active {
+    transform: translateY(1px);
+}
+
 /* Responsywność dla urządzeń mobilnych */
 @media (max-width: 768px) {
     .admin-list-item {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 15px;
     }
     
-    .admin-delete-btn {
-        width: 100%; /* Na małych ekranach przycisk usuwania rozciągnie się na pełną szerokość elementu listy */
+    .admin-actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: stretch;
+    }
+    
+    .admin-actions button {
+        flex: 1; /* Na telefonach przyciski rozciągną się równomiernie na pełną szerokość */
+    }
+
+    .room-edit-mode {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
 
 /* --- USUWANIE DOMYŚLNYCH STRZAŁEK Z PÓL NUMERYCZNYCH --- */
-
-/* Dla przeglądarek bazujących na WebKit (Chrome, Safari, Edge, Opera) */
 .admin-input::-webkit-outer-spin-button,
 .admin-input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-/* Dla przeglądarki Firefox */
 .admin-input[type="number"] {
     -moz-appearance: textfield;
 }

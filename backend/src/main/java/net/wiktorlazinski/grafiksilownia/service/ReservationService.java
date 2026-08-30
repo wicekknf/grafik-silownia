@@ -88,6 +88,12 @@ public class ReservationService {
         }
     }
 
+    // Funkcja zwracająca rezerwację po id
+    public List<Reservation> getReservationsByClass(Long classId) {
+        // Zwraca tylko aktywne rezerwacje dla konkretnych zajęć
+        return reservationRepository.findByFitnessClassIdAndReservationStatus(classId, ReservationStatus.ACTIVE);
+    }
+
     private Member getValidatedMember(Member member){
         return memberRepository.findById(member.getId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono użytkownika"));
     }

@@ -1,0 +1,27 @@
+.btn-back-link {
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: none;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    box-sizing: border-box;
+    color: #6c7293;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+
+.btn-back-link:hover {
+    color: #ffffff;
+    border-color: #ff4b2b;
+    background: rgba(255, 75, 43, 0.05);
+    box-shadow: 0 0 12px rgba(255, 75, 43, 0.15);
+}

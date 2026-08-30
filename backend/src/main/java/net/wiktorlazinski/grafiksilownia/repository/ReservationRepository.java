@@ -12,5 +12,6 @@ import java.util.List;
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
     int countByFitnessClassAndReservationStatus(FitnessClass fitnessClass, ReservationStatus reservationStatus);
     List<Reservation> findByMemberId(Long memberId);
+    List<Reservation> findByFitnessClassIdAndReservationStatus(Long fitnessClassId, ReservationStatus reservationStatus);
 }
 

@@ -8,7 +8,7 @@ const AdminDashboardPage = () => {
                 
                 {/* PRZYCISK POWROTU */}
                 <div style={{ marginBottom: "20px", textAlign: "left" }}>
-                    <Link to="/" className="admin-back-link">
+                    <Link to="/" className="btn-back-link">
                         ⬅ Wróć do Strony Głównej
                     </Link>
                 </div>

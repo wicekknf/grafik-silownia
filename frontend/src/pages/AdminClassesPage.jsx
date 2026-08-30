@@ -1,8 +1,8 @@
 import { useState, useEffect, useContext } from "react";
 import axios from "axios";
 import { AuthContext } from "../context/AuthContext";
-import "./AdminClassesPage.css";
 import { Link } from "react-router-dom";
+import "./AdminClassesPage.css"; // Odkomentuj, gdy będziesz gotowy na własne style
 
 const AdminClassesPage = () => {
     const { credentials } = useContext(AuthContext);
@@ -12,6 +12,9 @@ const AdminClassesPage = () => {
     const [rooms, setRooms] = useState([]);
     const [trainers, setTrainers] = useState([]);
     const [showForm, setShowForm] = useState(false);
+
+    // NOWOŚĆ: Stan śledzący, czy jesteśmy w trybie edycji (przechowuje ID modyfikowanych zajęć)
+    const [editingClassId, setEditingClassId] = useState(null);
 
     // 2. STAN FORMULARZA
     const [formData, setFormData] = useState({
@@ -53,8 +56,37 @@ const AdminClassesPage = () => {
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    // 4. DODAWANIE ZAJĘĆ (POST)
-    const handleAddClass = async (e) => {
+    // NOWOŚĆ: Funkcja zasilająca formularz danymi z wybranego wiersza
+    const handleEditClick = (classObj) => {
+        // HTMLowy input datetime-local nie przyjmuje strefy czasowej 'Z' ani pełnych sekund.
+        // Ucinamy ciąg znaków (np. 2026-10-10T10:00:00Z -> 2026-10-10T10:00)
+        const formattedTime = classObj.startTime ? classObj.startTime.substring(0, 16) : "";
+
+        setFormData({
+            nameClass: classObj.nameClass,
+            durationInMinutes: classObj.durationInMinutes,
+            maxParticipants: classObj.maxParticipants,
+            startTime: formattedTime,
+            trainerId: classObj.trainer ? classObj.trainer.id : "",
+            roomId: classObj.fitnessRoom ? classObj.fitnessRoom.id : ""
+        });
+        
+        setEditingClassId(classObj.id);
+        setShowForm(true);
+    };
+
+    //  Funkcja resetująca stan formularza
+    const resetForm = () => {
+        setFormData({
+            nameClass: "", durationInMinutes: 60, maxParticipants: 20, 
+            startTime: "", trainerId: "", roomId: ""
+        });
+        setEditingClassId(null);
+        setShowForm(false);
+    };
+
+    // 4. UNIWERSALNA WYSYŁKA FORMULARZA (POST / PATCH)
+    const handleSubmit = async (e) => {
         e.preventDefault();
         try {
             const isoStartTime = new Date(formData.startTime).toISOString();
@@ -67,22 +99,33 @@ const AdminClassesPage = () => {
                 fitnessRoom: { id: parseInt(formData.roomId) }
             };
 
-            const response = await axios.post(
-                "http://localhost:8081/api/classes",
-                payload,
-                { auth: { username: credentials.email, password: credentials.password } }
-            );
+            const config = { auth: { username: credentials.email, password: credentials.password } };
 
-            setClasses([...classes, response.data]);
-            setFormData({
-                nameClass: "", durationInMinutes: 60, maxParticipants: 20, 
-                startTime: "", trainerId: "", roomId: ""
-            });
-            setShowForm(false);
-            alert("Zajęcia zostały zaplanowane!");
+            if (editingClassId) {
+                // Ścieżka dla EDYCJI (PATCH)
+                const response = await axios.patch(
+                    `http://localhost:8081/api/classes/${editingClassId}`,
+                    payload,
+                    config
+                );
+                // Wyszukujemy i podmieniamy zmodyfikowany obiekt w lokalnym stanie
+                setClasses(classes.map(c => c.id === editingClassId ? response.data : c));
+                alert("Zajęcia zostały zaktualizowane!");
+            } else {
+                // Ścieżka dla DODAWANIA (POST)
+                const response = await axios.post(
+                    "http://localhost:8081/api/classes",
+                    payload,
+                    config
+                );
+                setClasses([...classes, response.data]);
+                alert("Zajęcia zostały zaplanowane!");
+            }
+
+            resetForm();
         } catch (error) {
-            console.error("Błąd podczas dodawania zajęć:", error);
-            alert(error.response?.data?.message || "Nie udało się zaplanować zajęć.");
+            console.error("Błąd podczas zapisywania zajęć:", error);
+            alert(error.response?.data?.message || "Nie udało się zapisać zajęć.");
         }
     };
 
@@ -97,7 +140,6 @@ const AdminClassesPage = () => {
                 auth: { username: credentials.email, password: credentials.password }
             });
 
-            // Reaktywna aktualizacja stanu (mutujemy status konkretnego obiektu)
             setClasses(classes.map(c => 
                 c.id === id ? { ...c, activeClass: false } : c
             ));
@@ -110,13 +152,19 @@ const AdminClassesPage = () => {
     return (
         <div className="classes-page">
             <div className="classes-page__content">
-                <Link to="/admin" className="admin-back-link">
-                    ⬅ Wróć do Panelu
-                </Link>
                 <header className="classes-page__header">
+                    <Link to="/admin" className="btn-back-link">
+                        ⬅ Wróć do Panelu
+                    </Link>
                     <h1 className="classes-page__title">Zarządzanie Zajęciami</h1>
                     <button 
-                        onClick={() => setShowForm(!showForm)} 
+                        onClick={() => {
+                            if (showForm) {
+                                resetForm();
+                            } else {
+                                setShowForm(true);
+                            }
+                        }} 
                         className="btn btn--primary"
                     >
                         {showForm ? "Ukryj formularz" : "+ Zaplanuj zajęcia"}
@@ -125,7 +173,7 @@ const AdminClassesPage = () => {
 
                 {showForm && (
                     <section className="classes-page__form-section">
-                        <form onSubmit={handleAddClass} className="form">
+                        <form onSubmit={handleSubmit} className="form">
                             <div className="form__grid">
                                 <div className="form__group">
                                     <label className="form__label">Nazwa zajęć</label>
@@ -162,7 +210,9 @@ const AdminClassesPage = () => {
                                     </select>
                                 </div>
                             </div>
-                            <button type="submit" className="btn btn--submit">Zaplanuj zajęcia</button>
+                            <button type="submit" className="btn btn--submit">
+                                {editingClassId ? "Zapisz zmiany" : "Zaplanuj zajęcia"}
+                            </button>
                         </form>
                     </section>
                 )}
@@ -182,6 +232,7 @@ const AdminClassesPage = () => {
                                         <th className="table__header">Trener</th>
                                         <th className="table__header">Sala</th>
                                         <th className="table__header">Data</th>
+                                        <th className="table__header">Czas trwania</th>
                                         <th className="table__header">Status</th>
                                         <th className="table__header">Akcje</th>
                                     </tr>
@@ -194,19 +245,29 @@ const AdminClassesPage = () => {
                                             <td className="table__cell">{c.trainer ? `${c.trainer.name} ${c.trainer.lastName}` : "Brak"}</td>
                                             <td className="table__cell">{c.fitnessRoom ? c.fitnessRoom.roomName : "Brak"}</td>
                                             <td className="table__cell">{new Date(c.startTime).toLocaleString('pl-PL')}</td>
+                                            <td className="table__cell">{c.durationInMinutes} min</td>
                                             <td className="table__cell">
                                                 <span className={`badge ${c.activeClass ? 'badge--active' : 'badge--inactive'}`}>
                                                     {c.activeClass ? "Aktywne" : "Odwołane"}
                                                 </span>
                                             </td>
                                             <td className="table__cell">
+                                                {/* Warunkowe renderowanie przycisków tylko dla aktywnych zajęć */}
                                                 {c.activeClass && (
-                                                    <button 
-                                                        className="btn btn--danger"
-                                                        onClick={() => handleDeactivateClass(c.id)}
-                                                    >
-                                                        Odwołaj
-                                                    </button>
+                                                    <div style={{ display: 'flex', gap: '10px' }}>
+                                                        <button 
+                                                            className="btn btn--secondary"
+                                                            onClick={() => handleEditClick(c)}
+                                                        >
+                                                            Edytuj
+                                                        </button>
+                                                        <button 
+                                                            className="btn btn--danger"
+                                                            onClick={() => handleDeactivateClass(c.id)}
+                                                        >
+                                                            Odwołaj
+                                                        </button>
+                                                    </div>
                                                 )}
                                             </td>
                                         </tr>

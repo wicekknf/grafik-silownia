@@ -19,18 +19,6 @@
     max-width: 1100px; /* Szerszy kontener, bo tabele potrzebują więcej miejsca */
 }
 
-.admin-back-link {
-    display: inline-block;
-    color: #6c7293;
-    text-decoration: none;
-    font-weight: 600;
-    margin-bottom: 20px;
-    transition: color 0.2s;
-}
-
-.admin-back-link:hover {
-    color: #ff4b2b;
-}
 
 /* --- NAGŁÓWEK Z PRZYCISKIEM (FLEXBOX) --- */
 .admin-header-flex {

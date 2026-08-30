@@ -96,7 +96,7 @@ const AdminRoomsPage = () => {
     return (
         <div className="admin-container align-top">
             <div className="admin-content">
-                <Link to="/admin" className="admin-back-link">
+                <Link to="/admin" className="btn-back-link">
                     ⬅ Wróć do Panelu
                 </Link>
 

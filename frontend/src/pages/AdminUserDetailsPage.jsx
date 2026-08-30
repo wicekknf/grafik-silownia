@@ -89,7 +89,7 @@ const AdminUserDetailsPage = () => {
         <div className="admin-user-details-scope">
             <div className="admin-container align-top">
                 <div className="admin-content">
-                    <Link to="/admin/users" className="admin-back-link">
+                    <Link to="/admin/users" className="btn-back-link">
                         ⬅ Wróć do listy użytkowników
                     </Link>
 

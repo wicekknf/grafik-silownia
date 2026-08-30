@@ -4,7 +4,7 @@
 .classes-page {
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* flex-start aby zawartość trzymała się góry przy długich tabelach */
+    align-items: flex-start; /* flex-start zapobiega nienaturalnemu centrowaniu bardzo długich tabel */
     min-height: calc(100vh - 74px);
     background: linear-gradient(135deg, #12141d 0%, #1a1c29 100%);
     font-family: "Montserrat", "Inter", sans-serif;
@@ -18,8 +18,9 @@
 }
 
 /* =========================================
-   NAGŁÓWEK
+   NAGŁÓWEK I NAWIGACJA
    ========================================= */
+
 .classes-page__header {
     display: flex;
     justify-content: space-between;
@@ -105,7 +106,7 @@
     box-shadow: 0 0 0 3px rgba(255, 75, 43, 0.2);
 }
 
-/* Poprawa widoczności ikony zegara/kalendarza w input[type="datetime-local"] */
+/* Poprawa widoczności ikony kalendarza (datetime-local) na czarnym tle */
 .form__input[type="datetime-local"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
     cursor: pointer;
@@ -117,7 +118,7 @@
     opacity: 1;
 }
 
-/* Usunięcie domyślnych strzałek z pół numerycznych */
+/* Usunięcie brzydkich domyślnych strzałek z pól liczbowych */
 .form__input::-webkit-outer-spin-button,
 .form__input::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -128,7 +129,7 @@
 }
 
 /* =========================================
-   PRZYCISKI (MODYFIKATORY BEM)
+   SYSTEM PRZYCISKÓW (BEM)
    ========================================= */
 .btn {
     padding: 14px 24px;
@@ -142,7 +143,7 @@
     border: none;
 }
 
-/* Główny przycisk formularza i przycisk w nagłówku */
+/* Główny przycisk (Zaplanuj / Zapisz zmiany) */
 .btn--primary, .btn--submit {
     color: #ffffff;
     background: linear-gradient(45deg, #ff416c, #ff4b2b);
@@ -152,6 +153,7 @@
 .btn--primary:hover, .btn--submit:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(255, 75, 43, 0.5);
+    background: linear-gradient(45deg, #ff4b2b, #ff416c);
 }
 
 .btn--primary:active, .btn--submit:active {
@@ -164,7 +166,28 @@
     font-size: 15px;
 }
 
-/* Przycisk destrukcyjny (Odwołaj) - Mniejszy padding dla tabeli */
+/* Przycisk Edycji (Niebieski, dopasowany do wierszy tabeli) */
+.btn--secondary {
+    padding: 8px 16px;
+    font-size: 12px;
+    color: #4facfe;
+    background: rgba(79, 172, 254, 0.1);
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    border-radius: 8px;
+}
+
+.btn--secondary:hover {
+    background: #4facfe;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+    border-color: #4facfe;
+}
+
+.btn--secondary:active {
+    transform: translateY(1px);
+}
+
+/* Przycisk destrukcyjny (Odwołaj, Czerwony) */
 .btn--danger {
     padding: 8px 16px;
     font-size: 12px;
@@ -181,8 +204,12 @@
     border-color: #ff416c;
 }
 
+.btn--danger:active {
+    transform: translateY(1px);
+}
+
 /* =========================================
-   SEKCJA LISTY (TABELA)
+   SEKCJA LISTY ZAJĘĆ (TABELA)
    ========================================= */
 .classes-page__list-section {
     background: #1f2232;
@@ -208,7 +235,7 @@
     width: 100%;
     border-collapse: collapse;
     text-align: left;
-    min-width: 800px;
+    min-width: 900px; /* Szerokość dostosowana do wielu kolumn i przycisków akcji */
 }
 
 .table__header {
@@ -242,7 +269,7 @@
 }
 
 /* =========================================
-   BADGES (STATUSY)
+   BADGES (STATUS ZAJĘĆ)
    ========================================= */
 .badge {
     display: inline-block;
@@ -273,10 +300,10 @@
     }
 
     .btn--primary {
-        width: 100%; /* Przycisk zaplanuj rozciąga się na pełną szerokość telefonu */
+        width: 100%;
     }
 
     .form__grid {
-        grid-template-columns: 1fr; /* Formularz zrzuca się w jedną kolumnę */
+        grid-template-columns: 1fr; /* Formularz na telefonie w jednej kolumnie */
     }
 }

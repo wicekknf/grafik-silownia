@@ -23,7 +23,9 @@ import AdminDashboardPage from "./pages/AdminDashboardPage.jsx";
 import AdminUsersPage from "./pages/AdminUsersPage.jsx";
 import AdminUserDetailsPage from "./pages/AdminUserDetailsPage.jsx";
 import AdminClassesPage from "./pages/AdminClassesPage.jsx";
-
+import SchedulePage from "./pages/SchedulePage.jsx";
+import MyReservationsPage from "./pages/MyReservationsPage.jsx";
+import TrainerDashboardPage from "./pages/TrainerDashboardPage.jsx";
 
 // 2. GŁÓWNY KOMPONENT APLIKACJI
 // To jest dokładnie ten komponent <App />, który w pliku głównym (main.jsx)
@@ -101,8 +103,32 @@ function App() {
 					path='/admin/classes'
 					element={
 						<AdminRoute>
-							<AdminClassesPage /> 
+							<AdminClassesPage />
 						</AdminRoute>
+					}
+				/>
+				<Route
+					path='/schedule'
+					element={
+						<ProtectRoute>
+							<SchedulePage />
+						</ProtectRoute>
+					}
+				/>
+				<Route
+					path='/my-reservations'
+					element={
+						<ProtectRoute>
+							<MyReservationsPage />
+						</ProtectRoute>
+					}
+				/>
+				<Route
+					path='/trainer'
+					element={
+						<ProtectRoute>
+							<TrainerDashboardPage />
+						</ProtectRoute>
 					}
 				/>
 			</Routes>

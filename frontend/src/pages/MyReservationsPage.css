@@ -1,0 +1,229 @@
+/* =========================================
+   GŁÓWNY KONTENER
+   ========================================= */
+.schedule-page {
+    min-height: calc(100vh - 74px);
+    background: linear-gradient(135deg, #12141d 0%, #1a1c29 100%);
+    font-family: "Montserrat", "Inter", sans-serif;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    color: #ffffff;
+}
+
+/* =========================================
+   NAGŁÓWEK
+   ========================================= */
+.schedule-header {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.schedule-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 0 10px 0;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.schedule-header p {
+    color: #6c7293;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* =========================================
+   SIATKA KART (GRID)
+   ========================================= */
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   KARTA REZERWACJI
+   ========================================= */
+.class-card {
+    background: #1f2232;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Animacja pojawiania się kart */
+    animation: fadeUp 0.4s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.class-card:nth-child(1) { animation-delay: 0.1s; }
+.class-card:nth-child(2) { animation-delay: 0.2s; }
+.class-card:nth-child(3) { animation-delay: 0.3s; }
+.class-card:nth-child(4) { animation-delay: 0.4s; }
+.class-card:nth-child(5) { animation-delay: 0.5s; }
+.class-card:nth-child(n+6) { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.class-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.class-card__header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.class-card__title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.class-card__time {
+    font-weight: 800;
+    color: #ff4b2b;
+    background: rgba(255, 75, 43, 0.1);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.class-card__body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.class-card__date {
+    font-weight: 600;
+    color: #4facfe;
+    margin: 0 0 10px 0;
+    text-transform: capitalize;
+    font-size: 15px;
+}
+
+.class-card__detail {
+    margin: 0;
+    font-size: 14px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.class-card__detail strong {
+    color: #6c7293;
+    font-weight: 600;
+}
+
+.class-card__detail:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.class-card__footer {
+    padding: 0 20px 20px 20px;
+}
+
+/* =========================================
+   PRZYCISKI
+   ========================================= */
+.btn {
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: none;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Przycisk powrotu na górze strony */
+.btn-secondary {
+    color: #6c7293;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+    color: #ffffff;
+    border-color: #ff4b2b;
+    background: rgba(255, 75, 43, 0.05);
+    box-shadow: 0 0 12px rgba(255, 75, 43, 0.15);
+}
+
+.btn-secondary:active {
+    transform: translateY(1px);
+}
+
+/* 
+  Specjalny hover dla przycisku anulowania rezerwacji.
+  Nadpisujemy zachowanie .btn-secondary w obrębie stopki karty,
+  aby współgrało z czerwonymi stylami inline (color/borderColor).
+*/
+.class-card__footer .btn-secondary:hover {
+    background: rgba(255, 65, 108, 0.1) !important;
+    color: #ff416c !important;
+    border-color: #ff416c !important;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.2);
+}
+
+/* =========================================
+   STANY ŁADOWANIA I BRAKU DANYCH
+   ========================================= */
+.loading-spinner, .empty-state {
+    text-align: center;
+    color: #6c7293;
+    font-size: 16px;
+    margin-top: 50px;
+    width: 100%;
+}
+
+.empty-state a {
+    color: #ff4b2b;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.empty-state a:hover {
+    color: #ff416c;
+    text-decoration: underline;
+}
